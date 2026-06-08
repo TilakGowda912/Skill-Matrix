@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --variant-dark: .dark;
+  --color-dark-bg: #09090b;
+  --color-glass: rgba(24, 24, 27, 0.65);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #09090b;
+  color: #f4f4f5;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.12) 0px, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease, background-image 0.3s ease;
+}
+
+body.light {
+  background-color: #f8fafc;
+  color: #0f172a;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+
+  /* Override glass properties to stand out beautifully with clear outline borders */
+  --color-glass: rgba(248, 250, 252, 0.85);
+  --color-glass-border: rgba(15, 23, 42, 0.1);
+
+  /* Override Tailwind Zinc variables to soft shades of off-white and warm slate gray */
+  --color-zinc-950: #f8fafc;
+  --color-zinc-900: #f1f5f9;
+  --color-zinc-850: #e2e8f0;
+  --color-zinc-805: #cbd5e1;
+  --color-zinc-800: #cbd5e1;
+  --color-zinc-750: #94a3b8;
+  --color-zinc-700: #94a3b8;
+  --color-zinc-650: #64748b;
+  --color-zinc-600: #64748b;
+  --color-zinc-555: #334155;
+  --color-zinc-550: #334155;
+  --color-zinc-500: #475569;
+  --color-zinc-450: #334155;
+  --color-zinc-400: #334155;
+  --color-zinc-300: #1e293b;
+  --color-zinc-200: #0f172a;
+  --color-zinc-100: #0f172a;
+  --color-zinc-50: #0f172a;
+}
+
+.glass-panel {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.2);
+}
+
+.glass-header {
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #818cf8 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- LIGHT THEME READABILITY OVERRIDES --- */
+body.light .text-white {
+  color: #0f172a !important;
+}
+
+/* Ensure headings/text marked white on light backgrounds stay readable */
+body.light h1.text-white,
+body.light h2.text-white,
+body.light h3.text-white,
+body.light h4.text-white,
+body.light p.text-white,
+body.light span.text-white {
+  color: #0f172a !important;
+}
+
+/* Retain high-contrast white text on solid-colored backgrounds only (never plain buttons) */
+body.light button.bg-indigo-600,
+body.light button.bg-indigo-500,
+body.light button.bg-indigo-700,
+body.light button.bg-red-600,
+body.light button.bg-red-500,
+body.light button.bg-emerald-600,
+body.light button.bg-emerald-500,
+body.light button.bg-purple-600,
+body.light button.bg-purple-500,
+body.light button.text-white-keep,
+body.light a.bg-indigo-600,
+body.light a.bg-indigo-500,
+body.light .bg-indigo-600,
+body.light .bg-indigo-500,
+body.light .bg-indigo-700,
+body.light .bg-red-600,
+body.light .bg-red-500,
+body.light .bg-emerald-600,
+body.light .bg-emerald-500,
+body.light .bg-purple-600,
+body.light .bg-purple-500,
+body.light .text-white-keep {
+  color: #ffffff !important;
+}
+
+/* Force icons inside colored buttons and badges to remain white */
+body.light button.bg-indigo-600 svg,
+body.light button.bg-indigo-500 svg,
+body.light button.bg-indigo-700 svg,
+body.light button.bg-red-600 svg,
+body.light button.bg-red-500 svg,
+body.light button.bg-emerald-600 svg,
+body.light button.bg-emerald-500 svg,
+body.light button.bg-purple-600 svg,
+body.light button.bg-purple-500 svg,
+body.light a.bg-indigo-600 svg,
+body.light a.bg-indigo-500 svg,
+body.light .bg-indigo-600 svg,
+body.light .bg-indigo-500 svg,
+body.light .bg-indigo-700 svg,
+body.light .bg-red-600 svg,
+body.light .bg-red-500 svg,
+body.light .bg-emerald-600 svg,
+body.light .bg-emerald-500 svg,
+body.light .bg-purple-600 svg,
+body.light .bg-purple-500 svg {
+  color: #ffffff !important;
+}
+
+/* Improve contrast of card outline borders and inputs in light mode */
+body.light .border-zinc-800,
+body.light .border-zinc-800\/80,
+body.light .border-zinc-805,
+body.light .border-zinc-850,
+body.light .border-zinc-900 {
+  border-color: #cbd5e1 !important;
+}
+
+body.light input,
+body.light select,
+body.light textarea {
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+/* Style the top header bar to be light blurred glass in light mode */
+body.light .glass-header {
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Custom Scrollbar for light theme */
+body.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+body.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* AI Recommendations Strategic Consulting Report (prose-invert) overrides for Light Mode */
+body.light .prose-invert {
+  color: #374151 !important; /* clear dark-grey text body */
+}
+body.light .prose-invert h1,
+body.light .prose-invert h2,
+body.light .prose-invert h3,
+body.light .prose-invert h4,
+body.light .prose-invert h5,
+body.light .prose-invert h6,
+body.light .prose-invert strong {
+  color: #0f172a !important; /* crisp dark headings */
+}
+body.light .prose-invert p,
+body.light .prose-invert li,
+body.light .prose-invert ul,
+body.light .prose-invert ol {
+  color: #374151 !important;
+}
+
+/* Ensure select dropdown options have clear contrast on all operating systems */
+body.light select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Ensure SVG strokes or borders marked as dark-hex have a readable fallback border color */
+body.light svg[stroke="#09090b"],
+body.light svg path[stroke="#09090b"] {
+  stroke: #cbd5e1 !important;
+}

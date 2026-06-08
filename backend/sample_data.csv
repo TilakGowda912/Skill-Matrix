@@ -1,0 +1,21 @@
+Employee Name,Role,Skill,Proficiency Level (1-5)
+Alice Smith,Frontend Developer,React,5
+Alice Smith,Frontend Developer,TailwindCSS,4
+Alice Smith,Frontend Developer,Node.js,2
+Bob Johnson,Backend Developer,Node.js,5
+Bob Johnson,Backend Developer,Python,3
+Bob Johnson,Backend Developer,SQL,4
+Charlie Brown,Data Scientist,Python,5
+Charlie Brown,Data Scientist,SQL,4
+Charlie Brown,Data Scientist,Machine Learning,4
+Diana Prince,UX Designer,Figma,5
+Diana Prince,UX Designer,React,2
+Diana Prince,UX Designer,CSS,4
+Evan Wright,DevOps Engineer,Docker,5
+Evan Wright,DevOps Engineer,AWS,4
+Evan Wright,DevOps Engineer,Python,3
+Fiona Gallagher,Frontend Developer,React,4
+Fiona Gallagher,Frontend Developer,TailwindCSS,5
+Fiona Gallagher,Frontend Developer,GraphQL,3
+George Costanza,Project Manager,Agile,4
+George Costanza,Project Manager,Jira,5

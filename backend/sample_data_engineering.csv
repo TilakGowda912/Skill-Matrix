@@ -1,0 +1,18 @@
+Employee Name,Role,Skill,Proficiency Level (1-5)
+David Lee,Backend Dev,Java,5
+David Lee,Backend Dev,Spring Boot,4
+David Lee,Backend Dev,AWS,1
+Sarah Connor,Backend Dev,Java,4
+Sarah Connor,Backend Dev,Spring Boot,5
+Sarah Connor,Backend Dev,Docker,2
+John Smith,Frontend Dev,React,5
+John Smith,Frontend Dev,TypeScript,4
+John Smith,Frontend Dev,UI/UX,2
+Emily Davis,Frontend Dev,React,4
+Emily Davis,Frontend Dev,TypeScript,5
+Mike Johnson,DevOps Engineer,AWS,5
+Mike Johnson,DevOps Engineer,Docker,5
+Mike Johnson,DevOps Engineer,Kubernetes,4
+Lisa Wang,QA Engineer,Selenium,5
+Lisa Wang,QA Engineer,Java,3
+Lisa Wang,QA Engineer,Jenkins,1
